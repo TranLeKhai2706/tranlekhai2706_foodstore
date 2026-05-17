@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản Phẩm - Lucky FoodStore</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content"> <img src="images/ui/logo.png" alt="Lucky FoodStore Logo" class="logo-img">
+            <h1>Danh Sách Sản Phẩm</h1>
+        </div>
+        
+        <nav>
+            <a href="index.html">Trang Chủ</a>
+            <a href="products.html">Sản Phẩm</a>
+            <a href="cart.html">Giỏ Hàng (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="filter-section" style="margin-bottom: 20px;">
+            <label for="category-filter">Lọc theo danh mục:</label>
+            <select id="category-filter">
+                <option value="all">Tất cả Sản Phẩm</option>
+                <option value="Rau_Củ_Quả">Rau Củ Quả</option>
+                <option value="Thịt_HảiSản">Thịt & Hải Sản</option>
+                <option value="Trứng_Sữa">Trứng & Sữa</option>
+                <option value="Ngũ_Cốc_Bánh_Kẹo">Ngũ Cốc & Bánh Kẹo</option>
+                <option value="Gia_Vị_Đồ_Hộp">Gia Vị & Đồ Hộp</option>
+            </select>
+        </section>
+        
+        <section id="product-list">
+            <h2>Đang tải sản phẩm...</h2>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Lucky FoodStore</p>
+        <div class="footer_content">
+            <p>Liên hệ : lekhai2005@gmail.com <br>Sdt : 0363042335 </p>
+            <p>copyright &copy; Lucky FoodStore All rights reserved</p>
+        </div>
+    </footer>
+
+    <script src="js/product.js"></script> 
+    <script src="js/cart.js"></script>
+</body>
+</html>

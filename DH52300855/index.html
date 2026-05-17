@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Lucky FoodStore | Thực Phẩm Tươi Sống & Chất Lượng</title>
+    <meta name="description" content="Mua sắm rau củ quả tươi ngon, thịt cá chất lượng, giao hàng nhanh chóng tại Lucky FoodStore.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content"> 
+            <img src="images/ui/logo.png" alt="Lucky FoodStore Logo" class="logo-img">
+            <h1>Lucky FoodStore</h1>
+        </div>
+            
+        <nav>
+            <a href="index.html">Trang Chủ</a>
+            <a href="products.html">Sản Phẩm</a>
+            <a href="contact.html">Liên Hệ</a> <a href="cart.html" class="cart-link">
+                 Giỏ Hàng (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Chào mừng đến với cửa hàng</h2>
+            <p>Rau củ quả tươi ngon, thực phẩm chất lượng, giao hàng tận nơi.</p>
+            
+            <div id="dynamic-cta-area">
+                 <a href="products.html" class="cta-button">Xem Sản Phẩm Ngay</a>
+            </div>
+        </section>
+
+        <section class="featured-products">
+            <h3>Sản Phẩm Nổi Bật</h3>
+            <div class="product-grid" id="featured-product-grid">
+                <p>Đang tải sản phẩm nổi bật...</p>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="products.html" class="cta-button">Xem Toàn Bộ Menu</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer_content">
+            <p>Liên hệ: lekhai2005@gmail.com | Sdt: 0363042335</p>
+            <p>&copy; 2025 Lucky FoodStore. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script src="js/product.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Gọi hàm kiểm tra CTA động ngay sau khi cart.js được tải
+        if (typeof checkAndDisplayCheckoutButton === 'function') {
+            checkAndDisplayCheckoutButton();
+        }
+    </script>
+</body>
+</html>

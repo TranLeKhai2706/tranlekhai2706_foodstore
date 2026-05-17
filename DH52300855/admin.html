@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Quản Trị - Lucky FoodStore</title>
+    <link rel="stylesheet" href="css/style.css"> 
+    <link rel="stylesheet" href="css/admin.css">
+
+    <style>
+        .admin-container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        h2 { border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-top: 20px; }
+        .product-management table, .order-history table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .product-management th, .product-management td, 
+        .order-history th, .order-history td { 
+            border: 1px solid #ddd; 
+            padding: 8px; 
+            text-align: left; 
+        }
+        .order-history th { background-color: #f2f2f2; }
+        
+        /* CSS cho Trạng thái Đơn hàng */
+        .order-status-choxacnhan { color: orange; font-weight: bold; }
+        .order-status-daxuly { color: green; font-weight: bold; }
+        .order-status-dahuy { color: red; font-weight: bold; }
+
+        /* CSS cho Tin nhắn */
+        .messages-ul { list-style: none; padding: 0; }
+        .message-item { 
+            border: 1px solid #eee; 
+            padding: 10px; 
+            margin-bottom: 10px; 
+            border-radius: 4px; 
+        }
+        .message-item.unread { background-color: #fff9e6; border-left: 5px solid #ffc107; }
+        .message-header { display: flex; justify-content: space-between; }
+        .message-status { font-size: 0.8em; color: gray; }
+        .message-item button { margin-left: 5px; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Quản Trị Hệ Thống Lucky FoodStore</h1>
+        </div>
+        <nav>
+            <a href="index.html">Trang Chủ</a>
+            <a href="products.html">Sản Phẩm</a>
+            <a href="cart.html">Giỏ Hàng</a>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+        
+        <section class="admin-dashboard">
+            <h2>Thống Kê Cơ Bản</h2>
+            <p>Tổng số Sản phẩm: <span id="total-products" style="font-weight: bold;">0</span></p> 
+            
+            <p style="font-weight: bold; color: green;">
+                Tổng số Đơn hàng ĐÃ ĐẶT: <span id="total-orders">0</span>
+            </p> 
+            
+            <p style="color: gray;">
+                Số lượng Sản phẩm trong Giỏ hàng Hiện tại: <span id="items-in-current-cart">0</span>
+            </p> 
+
+            <p style="color: blue;">
+                Tổng số Tin nhắn Khách hàng: <span id="total-messages" style="font-weight: bold;">0</span>
+            </p>
+        </section>
+        
+        <hr>
+
+        <section class="product-management">
+            <h2>Quản Lý Sản Phẩm</h2>
+            
+            <h3>Thêm/Chỉnh sửa Sản phẩm</h3>
+            <form id="product-form">
+                <input type="hidden" id="product-id" value="">
+                <label for="product-name">Tên:</label>
+                <input type="text" id="product-name" required><br>
+                <label for="product-price">Giá:</label>
+                <input type="number" id="product-price" required><br>
+                <label for="product-image">Ảnh (file name):</label>
+                <input type="text" id="product-image" placeholder="products/new.jpg" required><br>
+                <label for="product-description">Mô tả:</label>
+                <textarea id="product-description" required></textarea><br>
+                <label for="product-category">Danh mục:</label>
+                <select id="product-category" required>
+                    <option value="Rau_Củ_Quả">Rau Củ Quả</option>
+                    <option value="Thịt_HảiSản">Thịt & Hải Sản</option>
+                    <option value="Trứng_Sữa">Trứng & Sữa</option>
+                    <option value="Ngũ_Cốc_Bánh_Kẹo">Ngũ Cốc & Bánh Kẹo</option>
+                    <option value="Gia_Vị_Đồ_Hộp">Gia Vị & Đồ Hộp</option>
+                </select><br>
+                <button type="submit">Lưu Sản phẩm</button>
+                <button type="button" id="clear-form">Xóa Form</button>
+            </form>
+            
+            <hr>
+            
+            <h3>Danh sách Sản phẩm Hiện tại</h3>
+            <table id="product-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên</th>
+                        <th>Giá</th>
+                        <th>Danh mục</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+        
+        <hr>
+
+        <section class="order-history">
+            <h2>Lịch Sử Đơn Hàng Đã Đặt</h2>
+            <p style="color: #666;">Các đơn hàng đã được đặt thành công (Bao gồm địa chỉ giao hàng).</p>
+            
+            <table id="order-history-table">
+                <thead>
+                    <tr>
+                        <th>Mã ĐH</th>
+                        <th>Khách hàng</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Chi tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+
+        <hr>
+        
+        <section class="message-management">
+            <h2>Tin Nhắn Khách Hàng</h2>
+            <div id="messages-list">
+                </div>
+        </section>
+        
+        <hr>
+
+        <button id="clear-all-data-button" style="background-color: #dc3545; color: white; padding: 10px 15px; border: none; border-radius: 5px; margin-top: 20px; cursor: pointer;">
+            Xóa TOÀN BỘ Dữ liệu Local Storage (SP, Giỏ hàng, Đơn hàng, Tin nhắn)
+        </button>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Lucky FoodStore - Trang Quản Trị</p>
+    </footer>
+
+    <script src="js/product.js"></script> 
+    <script src="js/admin.js"></script> 
+</body>
+</html>

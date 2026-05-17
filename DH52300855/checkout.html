@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - Lucky FoodStore</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .checkout-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 400px; /* Chia thành 2 cột: Form và Tóm tắt */
+            gap: 30px; 
+            max-width: 1200px; 
+            margin: 30px auto; 
+            padding: 0 20px;
+        }
+        .checkout-form-container, .order-summary-box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .checkout-form-container input[type="text"], 
+        .checkout-form-container input[type="tel"], 
+        .checkout-form-container input[type="email"], 
+        .checkout-form-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .payment-option { margin-bottom: 10px; }
+        .bank-details-container { 
+            border: 1px dashed #4CAF50; 
+            padding: 15px; 
+            margin-top: 10px; 
+            border-radius: 4px; 
+            display: none; /* Mặc định ẩn, sẽ hiện bằng JS */
+        }
+        .order-summary-box h2 { color: #4CAF50; margin-bottom: 15px; }
+        .order-summary-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9em; }
+        .order-summary-item:not(.total-row) { border-bottom: 1px dashed #eee; padding-bottom: 5px; }
+        .final-total { font-size: 1.3em; margin-top: 10px; }
+        .cta-button { 
+            padding: 15px; 
+            background-color: #d9534f; 
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+            width: 100%; 
+            font-size: 1.1em; 
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .cta-button:hover { background-color: #c9302c; }
+    </style>
+</head>
+<body>
+    <div class="wrapper"> 
+        
+        <header>
+            <div class="header-content">
+                <img src="images/ui/logo.png" alt="Lucky FoodStore Logo" class="logo-img">
+                <h1>Thanh Toán Đơn Hàng</h1>
+            </div>
+            <nav>
+                <a href="index.html">Trang Chủ</a>
+                <a href="products.html">Sản Phẩm</a>
+                <a href="cart.html">Giỏ Hàng (<span id="cart-count">0</span>)</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="checkout-grid">
+                
+                <div class="checkout-form-container">
+                    <h2>Thông tin Giao hàng & Thanh toán</h2>
+                    <form id="checkout-form">
+                        
+                        <div class="shipping-info">
+                            <h3>Thông tin người nhận</h3>
+                            
+                            <label for="customer-name">Họ và Tên (*)</label>
+                            <input type="text" id="customer-name" required placeholder="Nguyễn Văn A">
+
+                            <label for="customer-phone">Số Điện Thoại (*)</label>
+                            <input type="tel" id="customer-phone" pattern="[0-9]{10,11}" title="Vui lòng nhập số điện thoại hợp lệ" required placeholder="09xxxxxxxxx">
+
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="email@example.com">
+
+                            <label for="customer-address">Địa chỉ Chi tiết (*)</label>
+                            <textarea id="customer-address" rows="3" required placeholder="Số nhà, tên đường, Phường/Xã, Quận/Huyện, Tỉnh/Thành phố"></textarea>
+
+                            <label for="notes">Ghi chú cho đơn hàng</label>
+                            <textarea id="notes" rows="2" placeholder="Ví dụ: Giao sau 18h"></textarea>
+                        </div>
+
+                        <hr>
+                        
+                        <div class="payment-methods">
+                            <h3>Phương thức Thanh toán</h3>
+                            
+                            <div class="payment-option">
+                                <input type="radio" id="payment-cod" name="payment-method-radio" value="COD" checked required>
+                                <label for="payment-cod">Thanh toán khi nhận hàng (COD)</label>
+                            </div>
+                            
+                            <div class="payment-option">
+                                <input type="radio" id="payment-transfer" name="payment-method-radio" value="Transfer">
+                                <label for="payment-transfer">Chuyển khoản Ngân hàng (Thanh toán trước)</label>
+                            </div>
+                            
+                            <input type="hidden" id="payment-method" value="COD">
+
+                            <div id="bank-transfer-details" class="bank-details-container">
+                                <h4>Thông tin chuyển khoản</h4>
+                                <p>Ngân hàng: **Vietcombank**</p>
+                                <p>Tên tài khoản: **TRAN VAN A**</p>
+                                <p>Số tài khoản: **0987 654 321**</p>
+                                <p style="color: red; font-weight: bold;">Nội dung CK: Tên_SĐT_DonHang</p>
+                                
+                                <div class="qr-code-box" style="text-align: center; margin-top: 15px;">
+                                    <img src="images/ui/maqr.jpg" alt="Mã QR Chuyển khoản" class="qr-code-img" style="max-width: 150px; border: 1px solid #ddd;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <button type="submit" id="place-order-button" class="cta-button">HOÀN TẤT ĐẶT HÀNG</button>
+                    </form>
+                </div>
+                
+                <div class="order-summary-box">
+                    <h2>Tóm tắt Đơn hàng</h2>
+                    
+                    <div id="cart-summary-items">
+                        <p style="text-align: center;">Đang tải danh sách sản phẩm...</p>
+                    </div>
+
+                    <div id="cart-summary-totals">
+                        <hr>
+                        <div class="order-summary-item"><span>Tổng tiền hàng:</span> <span id="summary-subtotal">0 VNĐ</span></div>
+                        <div class="order-summary-item"><span>Phí vận chuyển:</span> <span id="summary-shipping-fee">20.000 VNĐ</span></div>
+                        <hr>
+                        <div class="order-summary-item final-total"><strong>TỔNG THANH TOÁN:</strong> <span id="summary-total" style="color: red;">0 VNĐ</span></div>
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Lucky FoodStore</p>
+        </footer>
+        
+    </div> 
+    
+    <script src="js/product.js"></script> 
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script> 
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const transferDetails = document.getElementById('bank-transfer-details');
+            const radioButtons = document.getElementsByName('payment-method-radio');
+            const paymentMethodInput = document.getElementById('payment-method'); // Trường ẩn
+
+            function updatePaymentMethod() {
+                radioButtons.forEach(radio => {
+                    if (radio.checked) {
+                        paymentMethodInput.value = radio.value; // Cập nhật trường ẩn cho JS xử lý
+                        
+                        if (radio.value === 'Transfer') {
+                            transferDetails.style.display = 'block';
+                        } else {
+                            transferDetails.style.display = 'none';
+                        }
+                    }
+                });
+            }
+
+            // Gắn sự kiện lắng nghe
+            radioButtons.forEach(radio => {
+                radio.addEventListener('change', updatePaymentMethod);
+            });
+
+            // Khởi tạo trạng thái ban đầu
+            updatePaymentMethod();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ - Lucky FoodStore</title>
+    <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="images/ui/logo.png" alt="Lucky FoodStore Logo" class="logo-img">
+            <h1>Liên Hệ Với Chúng Tôi</h1>
+        </div>
+        <nav>
+            <a href="index.html">Trang Chủ</a>
+            <a href="products.html">Sản Phẩm</a>
+            <a href="cart.html">Giỏ Hàng (<span id="cart-count">0</span>)</a> 
+        </nav>
+    </header>
+
+    <main>
+        <div class="contact-container">
+            <h2>Gửi tin nhắn cho Admin</h2>
+            <p>Nếu bạn có bất kỳ câu hỏi, góp ý hay yêu cầu hỗ trợ nào, vui lòng điền vào form dưới đây.</p>
+
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="sender-name">Họ và Tên (*)</label>
+                    <input type="text" id="sender-name" placeholder="Nhập tên của bạn" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sender-email">Email (*)</label>
+                    <input type="email" id="sender-email" placeholder="email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sender-subject">Tiêu đề (*)</label>
+                    <input type="text" id="sender-subject" placeholder="Tiêu đề tin nhắn" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message-content">Nội dung Tin nhắn (*)</label>
+                    <textarea id="message-content" rows="6" placeholder="Nội dung chi tiết..." required></textarea>
+                </div>
+                
+                <button type="submit" id="submit-button">Gửi Tin Nhắn</button>
+            </form>
+            
+            <div id="contact-message-status" style="margin-top: 20px;"></div>
+            
+            <hr>
+            
+            <div class="other-info">
+                <h3>Thông tin liên hệ khác</h3>
+                <p><strong>Địa chỉ:</strong> 180 Cao Lỗ, Phường 4, Quận 8, Tp. Hồ Chí Minh</p>
+                <p><strong>Điện thoại:</strong> (028) 38 505 520; Fax: (84.8) 3850 6595</p>
+                <p><strong>Email:</strong> support@luckyfoodstore.com</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Lucky FoodStore. Đảm bảo chất lượng từ nông trại đến bàn ăn.</p>
+    </footer>
+
+    <script src="js/cart.js"></script> 
+    <script src="js/contact.js"></script> 
+</body>
+</html>

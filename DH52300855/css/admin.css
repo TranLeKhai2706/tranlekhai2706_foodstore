@@ -1,0 +1,357 @@
+
+/* 1. LAYOUT CHUNG & RESET CƠ BẢN */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+.admin-container {
+    padding: 30px; /* Tăng padding */
+    max-width: 1200px;
+    margin: 30px auto; /* Tăng margin */
+    background-color: #fff;
+    border-radius: 10px; /* Bo tròn hơn */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Shadow rõ ràng hơn */
+}
+
+h1, h2, h3 {
+    color: #2c3e50; /* Màu tiêu đề đậm hơn */
+    border-bottom: 2px solid #ecf0f1; /* Đường phân cách nhẹ */
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+/* Kiểu chung cho các khu vực quản lý */
+.admin-dashboard, .product-management, .order-history, .message-management {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #fff; /* Đảm bảo các vùng nội dung màu trắng */
+}
+
+/* Phân cách các phần */
+hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+    margin: 40px 0;
+}
+
+
+/* 2. DASHBOARD & THỐNG KÊ */
+
+.admin-dashboard {
+    background-color: #e8f5e9; /* Nền xanh nhạt */
+    border: 1px solid #c8e6c9;
+    padding: 20px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    /* Dùng flex để tạo các thẻ thống kê nhỏ (nếu cần) */
+    align-items: center;
+}
+
+.admin-dashboard p {
+    font-size: 1.1em;
+    color: #00796b;
+    font-weight: 500;
+}
+
+.admin-dashboard span {
+    font-weight: bold;
+    color: #333;
+    margin-left: 5px;
+}
+
+
+/* 3. FORM QUẢN LÝ SẢN PHẨM (CRUD) */
+
+#product-form label {
+    display: block; 
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+#product-form input[type="text"],
+#product-form input[type="number"],
+#product-form textarea,
+#product-form select {
+    width: 100%;
+    padding: 12px;
+    margin: 0 0 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+#product-form input:focus, #product-form select:focus, #product-form textarea:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+#product-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+
+/* 4. BẢNG SẢN PHẨM & ĐƠN HÀNG (Sử dụng style chung cho table) */
+
+#product-table, #order-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#product-table th, #order-history-table th {
+    background-color: #4CAF50; /* Xanh lá cho tiêu đề bảng SP */
+    color: white;
+    text-align: left;
+    padding: 12px 10px;
+    font-size: 1em;
+}
+
+#order-history-table th {
+    background-color: #007bff; /* Xanh dương cho tiêu đề bảng ĐH */
+}
+
+#product-table td, #order-history-table td {
+    padding: 10px 10px;
+    border: 1px solid #ddd;
+    font-size: 0.9em;
+    vertical-align: middle;
+}
+
+/* Hiệu ứng xen kẽ màu hàng */
+#product-table tbody tr:nth-child(even), #order-history-table tbody tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+
+/* 5. NÚT CHUNG & HÀNH ĐỘNG */
+
+button {
+    padding: 10px 18px; 
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-weight: bold;
+    /* Reset margin cho nút (tránh bị dính vào nhau) */
+    margin: 5px 5px 5px 0; 
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Nút Xanh (Lưu) */
+#product-form button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+}
+#product-form button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Nút Xóa Form/Xử lý (Màu xám/cam/xanh nhạt) */
+#clear-form {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* Nút Sửa (Vàng) */
+.action-buttons button:first-child {
+    background-color: #ffc107; 
+    color: #333;
+}
+.action-buttons button:first-child:hover {
+    background-color: #e0a800;
+}
+
+/* Nút Xóa (Đỏ) */
+.action-buttons button:last-child {
+    background-color: #dc3545 !important; 
+    color: white;
+}
+.action-buttons button:last-child:hover {
+    background-color: #c82333;
+}
+
+/* Nút Xử lý Đơn hàng (Xanh nhạt) */
+.order-history button {
+    padding: 8px 12px;
+    font-size: 0.85em;
+    background-color: #28a745; /* Mặc định là nút xử lý */
+    color: white;
+}
+
+/* Nút Chi tiết (Xám) */
+.order-history button:first-child {
+    background-color: #6c757d;
+}
+
+/* Nút Xóa dữ liệu tổng thể (Đỏ cảnh báo) */
+#clear-all-data-button {
+    background-color: #dc3545 !important; 
+    color: white;
+    padding: 12px 20px;
+    font-size: 1.1em;
+    display: block;
+    width: 100%;
+}
+#clear-all-data-button:hover {
+    background-color: #c82333 !important;
+}
+
+
+
+/* 6. QUẢN LÝ ĐƠN HÀNG (Sửa lại để dùng cấu trúc bảng) */
+
+
+.order-history {
+    background-color: #f9f9f9;
+}
+
+/* Màu trạng thái (Đã đồng bộ với admin.js) */
+.order-status-choxacnhan {
+    font-weight: bold;
+    color: #ff9800; /* Cam */
+    background-color: #fff3e0;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.order-status-daxuly {
+    font-weight: bold;
+    color: #4CAF50; /* Xanh lá */
+    background-color: #e8f5e9;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.order-status-dahuy {
+    font-weight: bold;
+    color: #dc3545; /* Đỏ */
+    background-color: #f8d7da;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+
+
+/* 7. QUẢN LÝ TIN NHẮN */
+
+
+.message-management {
+     background-color: #f9f9f9;
+}
+
+.messages-ul {
+    list-style: none;
+    padding: 0;
+}
+
+.message-item {
+    border: 1px solid #f2e6ff; 
+    background-color: #faf5ff; 
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: box-shadow 0.2s;
+}
+
+.message-item.unread {
+    border-left: 5px solid #673ab7; /* Đổi từ đỏ sang Tím đậm hơn */
+    background-color: #f1eef7;
+    font-weight: 500;
+}
+
+.message-item.read {
+    opacity: 0.85;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.message-header strong {
+    color: #673ab7; 
+}
+
+.message-status {
+    font-size: 0.8em;
+    padding: 3px 6px;
+    border-radius: 3px;
+    background-color: #e0e0e0;
+    color: #555;
+}
+
+.message-item.unread .message-status {
+    background-color: #673ab7;
+    color: white;
+}
+
+.message-preview {
+    margin: 8px 0;
+    font-style: italic;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.message-item button {
+    background-color: #17a2b8; 
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.9em;
+    margin-top: 10px;
+    margin-right: 5px;
+}
+
+
+/* 8. QUẢN LÝ DỮ LIỆU TỔNG THỂ (CẢNH BÁO) */
+/* Đã xóa lớp .data-management và gán style trực tiếp vào button #clear-all-data-button */
+
+
+/* 9. MEDIA QUERIES (RESPONSIVE) */
+
+
+@media (max-width: 900px) {
+    .admin-container {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    .admin-dashboard {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    /* Làm cho các bảng cuộn ngang trên màn hình nhỏ */
+    .table-responsive-container {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    /* Bọc các bảng trong một div để có thể cuộn ngang */
+    #product-table, #order-history-table {
+        min-width: 700px; /* Đặt chiều rộng tối thiểu để bảng không bị nén */
+    }
+
+    /* Đảm bảo nút hành động không quá nhỏ */
+    .action-buttons button {
+        padding: 6px 10px;
+        font-size: 0.75em;
+        margin: 3px;
+    }
+}

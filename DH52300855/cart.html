@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng - Lucky FoodStore</title>
+    <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body>
+    <div class="wrapper">
+        
+        <header>
+            <div class="header-content">
+                <img src="images/ui/logo.png" alt="Lucky FoodStore Logo" class="logo-img">
+                <h1>Giỏ Hàng</h1>
+            </div>
+            <nav>
+                <a href="index.html">Trang Chủ</a>
+                <a href="products.html">Sản Phẩm</a>
+                <a href="cart.html">Giỏ Hàng (<span id="cart-count">0</span>)</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <section id="cart-items">
+                <p>Giỏ hàng của bạn đang trống.</p> 
+            </section>
+
+            <section id="cart-summary">
+                <h3>Tổng Cộng</h3>
+                <p>Tổng tiền: <span id="cart-total">0 VNĐ</span></p>
+                <button id="checkout-button" class="cta-button">Thanh Toán</button>
+                <button id="clear-cart-button">Xóa Giỏ Hàng</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Lucky FoodStore</p>
+        </footer>
+        
+    </div> 
+    
+    <script src="js/cart.js"></script>
+</body>
+</html>
